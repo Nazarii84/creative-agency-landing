@@ -1,0 +1,65 @@
+@use "./breakpoints" as *;
+
+@mixin up($width) {
+  @media (min-width: $width) {
+    @content;
+  }
+}
+
+@mixin sm {
+  @include up($bp-sm) {
+    @content;
+  }
+}
+
+@mixin md {
+  @include up($bp-md) {
+    @content;
+  }
+}
+
+@mixin lg {
+  @include up($bp-lg) {
+    @content;
+  }
+}
+
+@mixin xl {
+  @include up($bp-xl) {
+    @content;
+  }
+}
+
+@mixin xxl {
+  @include up($bp-xxl) {
+    @content;
+  }
+}
+
+@mixin page-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--columns, 2), 1fr);
+  column-gap: 24px;
+  max-width: 1600px;
+  margin-inline: auto;
+
+  --columns: 2;
+
+  padding-inline: 20px;
+
+  @include sm {
+    --columns: 6;
+
+    padding-inline: 72px;
+  }
+
+  @include md {
+    --columns: 12;
+
+    padding-inline: 100px;
+  }
+
+  @include lg {
+    padding-inline: 120px;
+  }
+}

@@ -1,0 +1,118 @@
+.expertise {
+  background-color: #fff;
+
+  &__title {
+    grid-column: 1 / -1;
+    font-family: Poppins, sans-serif;
+    font-weight: 600;
+    text-align: center;
+    vertical-align: middle;
+    color: #253757;
+    margin-top: 72px;
+    margin-bottom: 56px;
+    font-size: 44px;
+    line-height: 120%;
+    letter-spacing: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    @include sm {
+      margin-top: 128px;
+      margin-bottom: 64px;
+      font-size: 52px;
+      line-height: 150%;
+      display: block;
+    }
+  }
+
+  &__cards {
+    display: contents;
+  }
+
+  &__image {
+    width: 166px;
+    height: 166px;
+    border-radius: 24px;
+    object-fit: cover;
+    display: block;
+    margin-inline: auto;
+    margin-bottom: 32px;
+
+    transition:
+      transform 0.3s ease,
+      box-shadow 0.3s ease;
+
+    &:hover,
+    &:focus-visible {
+      transform: scale(1.08);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+    }
+
+    @include sm {
+      margin-bottom: 32px;
+    }
+
+    @include md {
+      margin-bottom: 40px;
+    }
+  }
+
+  &__card-title {
+    font-family: Poppins, sans-serif;
+    font-weight: 600;
+    font-size: 20px;
+    line-height: 140%;
+    letter-spacing: 0;
+    text-align: center;
+    color: #253757;
+    margin-bottom: 16px;
+  }
+
+  &__card-text {
+    font-family: "Open Sans", sans-serif;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 150%;
+    letter-spacing: 0;
+    text-align: center;
+    color: #6c788b;
+    margin-bottom: 56px;
+
+    @include sm {
+      margin-bottom: 72px;
+    }
+
+    @include md {
+      margin-bottom: 155px;
+    }
+  }
+}
+
+.expertise__card-card-1,
+.expertise__card-card-2,
+.expertise__card-card-3 {
+  grid-column: 1 / -1;
+
+  @include md {
+    grid-column: auto;
+  }
+}
+
+.expertise__card-card-1 {
+  @include md {
+    grid-column: 1 / 4;
+  }
+}
+
+.expertise__card-card-2 {
+  @include md {
+    grid-column: 5 / 9;
+  }
+}
+
+.expertise__card-card-3 {
+  @include md {
+    grid-column: 10 / 13;
+  }
+}

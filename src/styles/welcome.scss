@@ -1,0 +1,53 @@
+$space-section: 120px;
+
+.welcome-content {
+  text-align: center;
+  grid-column: 1 / -1;
+  margin-top: $space-section;
+  margin-bottom: $space-section;
+
+  @include sm {
+    margin-top: 148px;
+    margin-bottom: 148px;
+  }
+
+  @include md {
+    grid-column: 2 / 12;
+  }
+
+  @include lg {
+    grid-column: 3 / 11;
+  }
+}
+
+.welcome-title {
+  font-family: Poppins, sans-serif;
+  font-weight: 600;
+  font-size: 32px;
+  line-height: 150%;
+  letter-spacing: 0;
+  text-align: center;
+  vertical-align: middle;
+  color: #253757;
+  margin-bottom: 24px;
+
+  @include sm {
+    margin-bottom: 16px;
+  }
+}
+
+.welcome-text {
+  font-family: "Open Sans", sans-serif;
+  font-weight: 600;
+  line-height: 150%;
+  letter-spacing: 0;
+  text-align: center;
+  color: #6c788b;
+  font-size: 22px;
+  max-width: 760px;
+  margin: 0 auto;
+
+  @include sm {
+    font-size: 24px;
+  }
+}

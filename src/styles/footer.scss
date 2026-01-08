@@ -1,0 +1,264 @@
+@use "sass:color";
+
+.footer {
+  background-color: #2f2f2f;
+  border-top-left-radius: 32px;
+  border-top-right-radius: 32px;
+  margin-top: -20px;
+
+  &__form-block {
+    grid-column: 1 / -1;
+    text-align: left;
+
+    @include md {
+      grid-column: 1 / 6;
+    }
+  }
+
+  &__title {
+    color: #fff;
+    font-family: Poppins, sans-serif;
+    font-weight: 600;
+    font-size: 32px;
+    line-height: 150%;
+    margin: 72px 0 48px;
+
+    @include sm {
+      margin: 180px 0 56px;
+    }
+  }
+
+  &__form {
+    display: grid;
+    grid-template-columns: 1fr;
+
+    @include sm {
+      grid-template-columns: repeat(6, 1fr);
+    }
+  }
+
+  &__input,
+  &__textarea {
+    grid-column: 1 / -1;
+    margin-bottom: 40px;
+
+    @include sm {
+      grid-column: 1 / 5;
+      margin-bottom: 48px;
+      width: 100%;
+      justify-self: stretch;
+    }
+
+    @include md {
+      grid-column: 1 / 6;
+    }
+
+    padding: 12px 0;
+    font-size: 14px;
+    background-color: transparent;
+    border: none;
+    border-bottom: 1px solid #fff;
+    color: #fff;
+    font-family: Poppins, sans-serif;
+    outline: none;
+    resize: none;
+    transition: border-color 0.3s ease;
+
+    &:hover {
+      border-bottom-color: rgba(32, 96, 246, 0.5);
+    }
+
+    &:focus {
+      border-bottom-color: #2060f6;
+    }
+  }
+
+  &__button {
+    background-color: #2060f6;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-family: Poppins, sans-serif;
+    font-size: 16px;
+    font-weight: bold;
+    height: 56px;
+
+    transform: scale(1);
+    transition:
+      background-color 0.3s ease,
+      transform 0.3s ease;
+
+    &:hover {
+      background-color: color.adjust(#2060f6, $lightness: -10%);
+      transform: scale(1.05);
+    }
+
+    &:focus-visible {
+      outline: 2px solid rgba(255, 255, 255, 0.7);
+      outline-offset: 3px;
+    }
+
+    grid-column: 1 / -1;
+    width: 100%;
+    justify-self: stretch;
+    margin-top: 16px;
+    margin-bottom: 8px;
+
+    @include sm {
+      grid-column: 1 / 4;
+      margin-top: 32px;
+      margin-bottom: -60px;
+    }
+
+    @include md {
+      justify-self: start;
+      width: 264px;
+      margin-bottom: 0;
+    }
+  }
+
+  &__contact-block {
+    grid-column: 1 / -1;
+
+    @include md {
+      grid-column: 7 / 13;
+    }
+  }
+}
+
+.footer__label--call {
+  font-family: Poppins, sans-serif;
+  font-weight: 700;
+  font-size: 13px;
+  line-height: 100%;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #6c788b;
+  margin-bottom: 16px;
+}
+
+.footer__value--call {
+  font-family: "Open Sans", sans-serif;
+  font-weight: 600;
+  font-size: 24px;
+  line-height: 150%;
+  letter-spacing: 0;
+  color: #fff;
+  margin-bottom: 40px;
+
+  @include sm {
+    margin-bottom: 48px;
+  }
+}
+
+.footer__socials {
+  margin: 8px 0 80px;
+  display: flex;
+  gap: 32px;
+  align-items: center;
+
+  .social-icon {
+    fill: currentColor;
+    color: white;
+    transition: color 0.3s ease;
+  }
+
+  a:hover .social-icon {
+    color: #2060f6;
+  }
+
+  @include sm {
+    margin-bottom: 139px;
+  }
+
+  @include md {
+    margin-bottom: 183px;
+  }
+}
+
+.footer__logo {
+  margin-bottom: 48px;
+
+  transition: transform 0.3s ease;
+
+  &:hover,
+  &:focus-visible {
+    transform: scale(1.1);
+  }
+
+  @include sm {
+    margin-bottom: 24px;
+  }
+
+  @include md {
+    margin-bottom: 80px;
+  }
+}
+
+.footer__nav {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+  margin-bottom: 80px;
+  padding-left: 0;
+  padding-right: 0;
+
+  @include sm {
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 40px;
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  @include md {
+    grid-column: 6 / 13;
+    gap: 64px;
+  }
+
+  a {
+    color: #fff;
+    font-family: Poppins, sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    line-height: 150%;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    text-decoration: none;
+
+    transition:
+      color 0.3s ease,
+      transform 0.3s ease;
+
+    &:hover {
+      transform: scale(1.05);
+      color: #2060f6;
+    }
+  }
+}
+
+.footer__link {
+  color: inherit;
+  text-decoration: none;
+
+  &:hover {
+    color: #2060f6;
+    text-decoration: underline;
+  }
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
